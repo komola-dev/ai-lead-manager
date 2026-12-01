@@ -1,0 +1,16 @@
+# Секреты
+.env
+
+# Локальная база данных
+database.db
+database.db-journal
+database.db-wal
+database.db-shm
+
+# Зависимости
+node_modules/
+
+# Системное
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Lead Manager — мини-CRM</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white grid place-items-center text-xl">🤖</div>
+        <div>
+          <h1 class="text-lg font-bold leading-tight">AI Lead Manager</h1>
+          <p class="text-xs text-slate-500">Мини-CRM и ИИ-ассистент менеджера по продажам</p>
+        </div>
+      </div>
+      <div class="flex gap-2 text-xs" id="badges"></div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 grid gap-6 lg:grid-cols-[380px_1fr]">
+    <!-- Форма новой заявки -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 h-fit lg:sticky lg:top-6">
+      <h2 class="font-semibold text-lg mb-4">📝 Новая заявка от клиента</h2>
+      <form id="leadForm" class="space-y-4">
+        <label class="block">
+          <span class="text-sm text-slate-600">Имя клиента</span>
+          <input name="client_name" required placeholder="Алишер"
+            class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </label>
+        <label class="block">
+          <span class="text-sm text-slate-600">Телефон</span>
+          <input name="phone" required placeholder="+998 90 123-45-67"
+            class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </label>
+        <label class="block">
+          <span class="text-sm text-slate-600">Текст вопроса</span>
+          <textarea name="request_text" required rows="4"
+            placeholder="Здравствуйте, сколько стоит доставка в Ташкент?"
+            class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        </label>
+        <button type="submit" id="submitBtn"
+          class="w-full rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2.5 transition disabled:opacity-60">
+          Создать заявку
+        </button>
+      </form>
+    </section>
+
+    <!-- Список заявок -->
+    <section>
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <h2 class="font-semibold text-lg">📋 Заявки <span id="count" class="text-slate-400 font-normal"></span></h2>
+        <div class="flex gap-1 bg-white rounded-lg border border-slate-200 p-1 text-sm" id="filters"></div>
+      </div>
+      <div id="leads" class="space-y-4"></div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 max-w-sm rounded-lg px-4 py-3 text-sm text-white shadow-lg opacity-0 pointer-events-none transition"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
